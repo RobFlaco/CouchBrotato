@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Couch Brotato — Find What to Watch</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">
+          <svg width="52" height="44" viewBox="0 0 52 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- couch body -->
+            <rect x="4" y="22" width="44" height="16" rx="5" fill="#5b3a29"/>
+            <!-- couch seat cushion -->
+            <rect x="8" y="25" width="36" height="10" rx="3" fill="#7a4f35"/>
+            <!-- couch left arm -->
+            <rect x="2" y="18" width="9" height="20" rx="4" fill="#5b3a29"/>
+            <!-- couch right arm -->
+            <rect x="41" y="18" width="9" height="20" rx="4" fill="#5b3a29"/>
+            <!-- couch legs -->
+            <rect x="8" y="37" width="4" height="6" rx="2" fill="#3d2517"/>
+            <rect x="40" y="37" width="4" height="6" rx="2" fill="#3d2517"/>
+            <!-- potato body -->
+            <ellipse cx="26" cy="17" rx="11" ry="9" fill="#c8a96e"/>
+            <!-- potato spots -->
+            <circle cx="21" cy="15" r="1.5" fill="#a07840"/>
+            <circle cx="28" cy="12" r="1.2" fill="#a07840"/>
+            <circle cx="31" cy="18" r="1.4" fill="#a07840"/>
+            <!-- potato face - eyes -->
+            <circle cx="23" cy="17" r="1.2" fill="#3d2517"/>
+            <circle cx="29" cy="17" r="1.2" fill="#3d2517"/>
+            <!-- potato smile -->
+            <path d="M23.5 20.5 Q26 22.5 28.5 20.5" stroke="#3d2517" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <!-- tiny remote in hand -->
+            <rect x="31" y="20" width="5" height="3" rx="1" fill="#333"/>
+          </svg>
+        </span>
+        <span class="logo-text">Couch <span class="logo-accent">Brotato</span></span>
+      </div>
+      <p class="tagline">Grab a snack. Pick something to watch.</p>
+      <button class="watchlist-toggle-btn" id="watchlistToggleBtn">
+        <span class="watchlist-toggle-icon">🔖</span>
+        <span>Watchlist</span>
+        <span class="watchlist-count" id="watchlistCount" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Watchlist Panel -->
+    <section class="watchlist-section" id="watchlistSection" style="display:none">
+      <div class="results-header" id="watchlistHeader"></div>
+      <div class="results-grid" id="watchlistGrid"></div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+      <div class="filters-card">
+
+        <!-- Step 1: Service -->
+        <div class="filter-group">
+          <label class="filter-label">Streaming Service</label>
+          <div class="service-grid" id="serviceGrid">
+            <button class="service-btn active" data-id="8" data-name="Netflix"><span>Netflix</span></button>
+            <button class="service-btn" data-id="9" data-name="Prime Video"><span>Prime Video</span></button>
+            <button class="service-btn" data-id="337" data-name="Disney+"><span>Disney+</span></button>
+            <button class="service-btn" data-id="15" data-name="Hulu"><span>Hulu</span></button>
+            <button class="service-btn" data-id="1899" data-name="Max"><span>Max</span></button>
+            <button class="service-btn" data-id="350" data-name="Apple TV+"><span>Apple TV+</span></button>
+            <button class="service-btn" data-id="386" data-name="Peacock"><span>Peacock</span></button>
+            <button class="service-btn" data-id="2303" data-name="Paramount+"><span>Paramount+</span></button>
+          </div>
+        </div>
+
+        <!-- Step 2: Type -->
+        <div class="filter-group">
+          <label class="filter-label">Type</label>
+          <div class="type-toggle">
+            <button class="type-btn active" data-type="movie">Movies</button>
+            <button class="type-btn" data-type="tv">TV Shows</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Genre -->
+        <div class="filter-group">
+          <label class="filter-label">Genre</label>
+          <div class="genre-pills" id="genrePills">
+            <span class="loading-text">Loading genres…</span>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="filter-group filter-group--search">
+          <button class="search-btn" id="searchBtn">Find What to Watch</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section" id="resultsSection">
+      <div class="results-header" id="resultsHeader"></div>
+      <div class="results-grid" id="resultsGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+        <button class="load-more-btn" id="loadMoreBtn">Load More</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data provided by <a href="https://www.themoviedb.org" target="_blank">TMDB</a> &amp; <a href="https://www.omdbapi.com" target="_blank">OMDb</a>. Streaming availability reflects US catalog.</p>
+  </footer>
+
+  <!-- Trailer Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
